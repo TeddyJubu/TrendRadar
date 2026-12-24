@@ -1,7 +1,7 @@
 # Build Break submission draft
 
 - **Project name:** TrendRadar
-- **Tagline:** Evidence before hype — investment trend intelligence with a transparent forecast ledger.
+- **Tagline:** Spot emerging investment trends. Understand the evidence, risks and predictions before you invest.
 - **Live URL:** https://befitting-panther-390.convex.site
 - **Public GitHub URL:** https://github.com/TeddyJubu/TrendRadar
 - **Partner stack:** Convex + Firecrawl; Context.dev is an additional research provider.

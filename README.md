@@ -1,6 +1,6 @@
 # TrendRadar
 
-**Evidence before hype.** An investment-theme radar that turns primary-source developments into transparent, testable research hypotheses.
+**Spot emerging investment trends.** Discover industries worth researching, understand the original evidence and risks, and follow predictions you can check.
 
 Most people face either expensive market research or unexplained AI stock scores. TrendRadar takes a narrower, affordable approach: track curated themes, inspect original evidence and see the exact measurement behind each forecast. It does not recommend trades or pretend to forecast returns.
 
