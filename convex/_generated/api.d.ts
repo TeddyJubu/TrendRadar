@@ -9,6 +9,8 @@
  */
 
 import type * as radar from "../radar.js";
+import type * as research from "../research.js";
+import type * as researchActions from "../researchActions.js";
 
 import type {
   ApiFromModules,
@@ -18,6 +20,8 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   radar: typeof radar;
+  research: typeof research;
+  researchActions: typeof researchActions;
 }>;
 
 /**

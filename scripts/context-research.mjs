@@ -34,5 +34,5 @@ export async function discoverTheme(theme,{key,fetchImpl=fetch,now=Date.now(),de
       if(record){retrievals.push(record);item.provider="Context.dev + Firecrawl (page retrieved)";}
     }
   }
-  return {items,retrievals};
+  return {items,retrievals,creditsConsumed:typeof data.key_metadata?.credits_consumed==="number"?data.key_metadata.credits_consumed:null};
 }

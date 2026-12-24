@@ -17,6 +17,10 @@ The app tracks five themes: AI power infrastructure, industrial robotics, semico
 - **Context.dev** is the primary discovery and page-review provider. Six additional reviewed sources were synced into the production Convex database. The automated discovery worker needs a separate workspace API key.
 - A dated, sanitized demo snapshot is bundled for offline review. If the backend is connected, the UI reports it; otherwise it identifies the snapshot. Scores remain exploratory.
 
+## One-click research
+
+Select an industry and choose **Research now**. The public Convex action runs a bounded Context.dev search of preset authoritative domains for the last 60 days. Results appear in realtime as *discovered*, never as reviewed or scored until the existing private review worker verifies them. An indexed, transactional reservation limits the entire deployment to five search attempts per UTC day and one attempt per industry per hour, including failed calls. The action never accepts arbitrary queries or URLs and never calls Firecrawl. Configure the server-side secret with `npx convex env set --prod CONTEXT_DEV_API_KEY` (enter the value interactively, not in the browser). Without it, the app reports that research is not configured and retains the existing sources.
+
 ## Run locally
 
 Node 22+ and npm:

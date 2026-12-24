@@ -3,7 +3,7 @@ import {queryGeneric,mutationGeneric} from "convex/server";
 import {v} from "convex/values";
 const evidence=v.object({themeId:v.string(),url:v.string(),title:v.string(),publishedAt:v.union(v.string(),v.null()),observedAt:v.string(),summary:v.string(),sourceStatus:v.union(v.literal("verified"),v.literal("discovered")),provider:v.string()});
 const forecast=v.object({id:v.string(),themeId:v.string(),createdAt:v.string(),dueAt:v.string(),metric:v.string(),baseline:v.number(),direction:v.string(),status:v.string(),score:v.number(),priorDomains:v.optional(v.number()),method:v.optional(v.string()),evidenceUrls:v.optional(v.array(v.string()))});
-export const snapshot=queryGeneric({args:{},handler:async(ctx)=>({evidence:await ctx.db.query("evidence").order("desc").take(500),forecasts:await ctx.db.query("forecasts").order("desc").take(100),outcomes:await ctx.db.query("outcomes").order("desc").take(100),retrievals:await ctx.db.query("retrievals").order("desc").take(500)})});
+export const snapshot=queryGeneric({args:{},handler:async(ctx)=>({evidence:await ctx.db.query("evidence").order("desc").take(500),forecasts:await ctx.db.query("forecasts").order("desc").take(100),outcomes:await ctx.db.query("outcomes").order("desc").take(100),retrievals:await ctx.db.query("retrievals").order("desc").take(500),researchRuns:await ctx.db.query("researchRuns").order("desc").take(15)})});
 export const ingest=mutationGeneric({args:{token:v.string(),items:v.array(evidence),forecasts:v.array(forecast)},handler:async(ctx,{token,items,forecasts})=>{
  if(!process.env.INGEST_TOKEN||token!==process.env.INGEST_TOKEN)throw new Error("Unauthorized");
  if(items.length>30||forecasts.length>5)throw new Error("Batch limit exceeded");
