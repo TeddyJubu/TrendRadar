@@ -31,3 +31,5 @@ Installed and ran Firecrawl Local with cloud fallback disabled; a real EIA page 
 Published the public frontend directly with Convex Static Hosting and deployed the new production database. Seeded nine evidence records, one original forecast and Firecrawl retrieval proof. Verified the HTTPS site and reactive cloud ledger, including a successful public browser smoke test. Replaced UI icons with IconScout Unicons, retaining the original brand mark and attribution. No production automation or paid data provider is enabled.
 
 - Added persistent light/dark appearance, animated source coverage donut and mini bars derived from the actual evidence dataset, and theme illustrations built with open-source IconScout Unicons. Verified both appearance modes and forecast ledger on the live Convex site; all eight tests pass.
+
+- Redesigned the dashboard to a light-first analytics workspace with a sidebar, evidence count card, dot chart and real source-count heatmap. Verified light/dark modes, industry drilldown, watchlist, prediction history and 390px mobile layout.
