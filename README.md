@@ -10,6 +10,7 @@ Most people face either expensive market research or unexplained AI stock scores
 
 The app tracks five themes: AI power infrastructure, industrial robotics, semiconductor supply chains, cyber resilience, and nuclear energy. Explore a theme, save it, inspect its cited thesis and invalidation risk, and open the forecast ledger. The first **exploratory 30-day forecast** is timestamped and backed by original, dated primary sources. The ledger keeps forecasts and eventual outcomes separate. No prices, returns or forecast accuracy are invented.
 
+- Light and dark themes remember the visitor’s preference. Animated evidence coverage charts, original theme illustrations using Unicons, and reduced-motion support keep the responsive visual system consistent.
 - Current research data: eight verified source records and one additional discovered source.
 - Convex stores evidence, forecasts, outcomes and SHA-256 retrieval provenance. Its reactive query updates the dashboard.
 - **Firecrawl Local** successfully retrieved an official EIA page through the application worker, with cloud fallback disabled. The application recorded the page length and content hash, not the raw source text, in Convex.

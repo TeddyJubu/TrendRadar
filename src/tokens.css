@@ -63,3 +63,33 @@
   --shadow-key-highlight: 0 1px 0 rgba(255,255,255,.1) inset, 0 0 0 1px rgba(255,255,255,.25), 0 -1px 0 rgba(0,0,0,.2) inset;
   --shadow-button: 0 4px 4px rgba(0,0,0,.25);
 }
+
+/* Accessible neutral light counterpart to the midnight design system. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --surface-canvas: #f5f6f8;
+  --surface-card: #ffffff;
+  --surface-recessed: #eef0f3;
+  --surface-badge: #e9ebed;
+  --surface-accent-tint: #fbe8e6;
+  --color-mist: #202329;
+  --color-pure-white: #12151b;
+  --color-ash: #545d6b;
+  --color-smoke: #737c88;
+  --color-iron: #ffffff;
+  --color-slate: #d6d9df;
+  --color-border: #d3d6dd;
+  --color-divider: #e3e5e9;
+  --shadow-key: 0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(24,31,42,.14);
+  --shadow-key-highlight: 0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(24,31,42,.24);
+  --shadow-button: 0 2px 3px rgba(0,0,0,.08);
+  --viz-accent: #ce5555;
+  --viz-track: #e0e4e9;
+  --viz-glow: rgba(215,90,90,.12);
+}
+:root {
+  --viz-accent: #ff7774;
+  --viz-track: #24262b;
+  --viz-glow: rgba(255,99,99,.12);
+}
+:root[data-theme="light"] { --viz-accent: #ce5555; --viz-track:#e0e4e9;--viz-glow:rgba(215,90,90,.12); }
