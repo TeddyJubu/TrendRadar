@@ -1,0 +1,17 @@
+import {readFile} from "node:fs/promises";
+import {themes} from "../src/themes.js";
+import {canonicalUrl} from "../src/scoring.js";
+import {ConvexHttpClient} from "convex/browser";
+import {makeFunctionReference} from "convex/server";
+const url=process.env.VITE_CONVEX_URL,token=process.env.INGEST_TOKEN;
+if(!url||!token||!process.argv[2])throw new Error("Usage: npm run review -- approved-evidence.json (configured Convex and INGEST_TOKEN required)");
+const raw=JSON.parse(await readFile(process.argv[2],"utf8"));
+if(!Array.isArray(raw)||raw.length<1||raw.length>30)throw new Error("Supply 1–30 personally reviewed sources");
+const items=raw.map(x=>{const t=themes.find(t=>t.id===x.themeId);
+ if(!t||typeof x.title!=="string"||typeof x.summary!=="string"||x.summary.length<15||x.summary.length>1500||!x.url)throw new Error("Missing source title, theme, URL or factual summary");
+ const u=canonicalUrl(x.url);if(!t.hosts.some(h=>new URL(u).hostname===h||new URL(u).hostname.endsWith("."+h)))throw new Error("Source is outside preset authoritative domains");
+ if(x.publishedAt!==null&&(!/^\d{4}-\d{2}-\d{2}/.test(x.publishedAt)||!Number.isFinite(Date.parse(x.publishedAt))||Date.parse(x.publishedAt)>Date.now()))throw new Error("Invalid publication date");
+ return {themeId:t.id,url:u,title:x.title.slice(0,180),publishedAt:x.publishedAt,observedAt:new Date().toISOString(),summary:x.summary,sourceStatus:"verified",provider:x.provider||"Human reviewed"};
+});
+const client=new ConvexHttpClient(url);
+console.log(await client.mutation(makeFunctionReference("radar:ingest"),{token,items,forecasts:[]}));

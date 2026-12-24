@@ -1,0 +1,11 @@
+import {readFile} from "node:fs/promises";
+import {ConvexHttpClient} from "convex/browser";
+import {makeFunctionReference} from "convex/server";
+const url=process.env.VITE_CONVEX_URL,token=process.env.INGEST_TOKEN;
+if(!url||!token)throw new Error("Configure the intended release deployment and its ingestion token.");
+const data=JSON.parse(await readFile(new URL("../src/demo-snapshot.json",import.meta.url),"utf8"));
+const client=new ConvexHttpClient(url);
+for(let i=0;i<data.evidence.length;i+=30)await client.mutation(makeFunctionReference("radar:ingest"),{token,items:data.evidence.slice(i,i+30),forecasts:[]});
+for(let i=0;i<data.forecasts.length;i+=5)await client.mutation(makeFunctionReference("radar:ingest"),{token,items:[],forecasts:data.forecasts.slice(i,i+5)});
+for(const record of data.retrievals)await client.mutation(makeFunctionReference("radar:recordRetrieval"),{token,record});
+console.log("Seeded public evidence, original forecasts and Firecrawl retrieval provenance. Existing records stay immutable.");

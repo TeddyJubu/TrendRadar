@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+.convex/
+research-output.json
+.DS_Store
+.tools/
+.env.*
+!.env.example
+.firecrawl/
+.research-cache/
+.vercel/
+.netlify/
+*.pem
+*.key
