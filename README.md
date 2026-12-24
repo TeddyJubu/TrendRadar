@@ -11,7 +11,7 @@ Most people face either expensive market research or unexplained AI stock scores
 The app tracks five themes: AI power infrastructure, industrial robotics, semiconductor supply chains, cyber resilience, and nuclear energy. Explore a theme, save it, inspect its cited thesis and invalidation risk, and open the forecast ledger. The first **exploratory 30-day forecast** is timestamped and backed by original, dated primary sources. The ledger keeps forecasts and eventual outcomes separate. No prices, returns or forecast accuracy are invented.
 
 - Light-first analytics dashboard with a compact sidebar, source coverage heatmap, animated dot chart and theme illustrations using Unicons. Dark mode, device-local appearance preference and reduced-motion support are retained.
-- Current research data: 14 verified source records and one additional discovered source (15 total).
+- Current research data: 25 verified source records and one additional discovered source (26 total).
 - Convex stores evidence, forecasts, outcomes and SHA-256 retrieval provenance. Its reactive query updates the dashboard.
 - **Firecrawl Local** successfully retrieved an official EIA page through the application worker, with cloud fallback disabled. The application recorded the page length and content hash, not the raw source text, in Convex.
 - **Context.dev** is the primary discovery and page-review provider. Six additional reviewed sources were synced into the production Convex database. The automated discovery worker needs a separate workspace API key.
@@ -58,6 +58,12 @@ Context.dev fast search -> fixed public-source allowlists -> optional Firecrawl 
 5. `npm run review -- approved-evidence.json` ingests explicitly reviewed factual paraphrases (array of themeId, url, title, publishedAt, summary, optional provider). Merely retrieving pages does not verify their claims. The checked Context.dev source batch is at `docs/research/context-2026-12-24.json`, ready for the existing review worker; all six records were successfully synced into production Convex.
 6. `npm run forecast` previews eligible forecasts. `npm run forecast -- --commit` records them once per theme per UTC calendar day. `npm run resolve -- <forecast-id> --coverage-confirmed` requires a matured forecast and verified coverage; server-side code computes the outcome rather than accepting a guessed result.
 
+## Historical evaluation
+
+The frozen `src/evaluation-corpus.json` contains 22 reviewed records with publication dates in four consecutive 30-day UTC windows from Aug 24 to Dec 21, 2026. The replay tests 10 potential cases (five themes, two origins); nine are eligible and one abstains for missing coverage. Both the existing signal and an unchanged-or-up source-count baseline match 9/9 eligible targets (0 percentage point lift). **This provides no evidence of predictive skill beyond the baseline.** Retrieval happened in December, so this is a publication-date retrospective, not a true historical archive or investment-return backtest. Selection bias and sparse independent publishers limit the result.
+
+Reproduce: `node --input-type=module -e 'import fs from "node:fs";import {replayHistorical} from "./src/evaluation.js";console.log(replayHistorical(JSON.parse(fs.readFileSync("src/evaluation-corpus.json","utf8"))))'`.
+
 ## Methodology
 
 **Research momentum** = 50 + 50 × (recent − prior)/(recent + prior), where recent and prior are verified distinct source domains in consecutive 30-day windows. Unknown publication times, future-dated items, duplicate links and unreviewed results are excluded. No score is produced without both windows. A score is a coverage-sensitive heuristic, NOT a probability of return. The first forecast concerns the count of newly verified independent domains in the following 30-day window; sample sizes are shown and results stay pending until matured and reviewed. This is not empirical validation or personalized investment advice.
@@ -68,7 +74,7 @@ Deploy Convex functions to a separate cloud project and seed it with the sanitiz
 
 ## Stack
 
-Convex + Firecrawl Local, Context.dev for source discovery, Vite, plain JavaScript, multiple responsive CSS design tokens and self-hosted Inter/Geist Mono and IconScout Unicons (IconScout Simple License; https://github.com/Iconscout/unicons/blob/master/LICENSE). Eleven deterministic tests include URL safety, time boundaries, deduplication, forecast creation/resolution and a mocked Firecrawl contract. The separate live local Firecrawl run proved retrieval and persistence. No production AI model or trading integration has been configured.
+Convex + Firecrawl Local, Context.dev for source discovery, Vite, plain JavaScript, multiple responsive CSS design tokens and self-hosted Inter/Geist Mono and IconScout Unicons (IconScout Simple License; https://github.com/Iconscout/unicons/blob/master/LICENSE). Sixteen deterministic tests include URL safety, time boundaries, deduplication, forecast creation/resolution and a mocked Firecrawl contract. The separate live local Firecrawl run proved retrieval and persistence. No production AI model or trading integration has been configured.
 
 ## Limitations and roadmap
 

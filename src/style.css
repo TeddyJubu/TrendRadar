@@ -196,3 +196,27 @@ footer i{font-style:normal;color:var(--soft)}
 .research-status{grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px;color:var(--accent-strong)!important}
 .live-research>small{grid-column:1/-1;color:var(--muted);font-size:10px}
 @media(max-width:430px){.live-research{grid-template-columns:1fr}.research-button{justify-self:start}.research-status{margin-top:3px}}
+
+.evaluation-hero,.evaluation-results{margin-bottom:14px}
+.evaluation-hero h2{margin:5px 0 3px;font-size:clamp(19px,2vw,26px);font-weight:550}
+.eval-badge{background:var(--accent-soft);color:var(--accent-strong);padding:5px 9px;border-radius:7px;font-size:11px}
+.evaluation-overview{display:grid;grid-template-columns:minmax(200px,.7fr) minmax(0,1fr);gap:28px;align-items:center;margin:18px 0}
+.eval-big small{font-size:11px;letter-spacing:.02em;color:var(--muted)}
+.eval-big strong{display:block;font-size:54px;line-height:1.1;letter-spacing:-.065em;color:var(--accent-strong);font-weight:550}
+.eval-big p,.evaluation-bars p{font-size:12px;margin:5px 0 0}
+.eval-bar-label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;margin:8px 0 5px}
+.eval-track{background:var(--subtle);height:14px;border-radius:6px;overflow:hidden}
+.eval-track i{display:block;height:100%;background:var(--accent);border-radius:6px;transform-origin:left;animation:bar-in .45s ease both}
+.eval-track.baseline i{background:var(--soft)}
+.eval-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--border);padding-top:14px}
+.eval-metrics>div{display:grid}.eval-metrics strong{font-size:24px;font-weight:550}.eval-metrics span{font-size:11px;color:var(--muted)}
+.evaluation-caution{padding:12px;background:var(--subtle);border-radius:9px;font-size:12px;margin:16px 0 0}
+.eval-table{width:100%;min-width:610px;border-collapse:collapse;font-size:12px;margin:15px 0;text-align:center;font-variant-numeric:tabular-nums}
+.eval-table th,.eval-table td{padding:8px 7px;border-bottom:1px solid var(--line);font-weight:500}
+.eval-table thead th{color:var(--muted);font-size:10px}.eval-table th:first-child{text-align:left}
+.eval-result{padding:4px 6px;border-radius:6px;background:var(--subtle);color:var(--muted);font-size:10px}
+.eval-result.match{background:var(--accent-soft);color:var(--accent-strong)}
+.evaluation-sources{font-size:12px;margin-top:10px}
+.evaluation-source{padding:7px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.evaluation-source span{color:var(--muted);flex-shrink:0;font-size:10px}
+@media(max-width:680px){.evaluation-overview{grid-template-columns:1fr;gap:10px}.eval-badge{font-size:10px}.eval-metrics strong{font-size:20px}.eval-metrics span{font-size:10px}.navigation nav button{flex:0 0 auto}}

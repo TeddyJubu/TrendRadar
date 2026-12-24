@@ -39,3 +39,5 @@ Published the public frontend directly with Convex Static Hosting and deployed t
 - Six reviewed Context.dev sources synced into the production Convex database: 15 total sources, 14 reviewed, one timestamped pending forecast and one Firecrawl retrieval proof. All 11 tests and production build passed; Context.dev remains the primary research provider.
 
 - Added public one-click Context.dev discovery, a transactional five-search/day global quota and per-theme cooldown, server-side secret, and a public run receipt. New candidates remain unreviewed. Deployed Convex action and verified unconfigured behavior without spending credits; 13 tests and production build passed.
+
+- Added 11 more reviewed public-source records, bringing live Convex evidence to 26 total/25 reviewed. Frozen 22-source retrospective corpus; nine eligible of ten cases, one abstention, 9/9 matches for both the rule and a simple no-decline baseline (0 pp lift). No predictive advantage claimed. Added dedicated Evaluation view and linkable pages. 16 tests pass.
