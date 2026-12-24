@@ -35,3 +35,5 @@ Published the public frontend directly with Convex Static Hosting and deployed t
 - Redesigned the dashboard to a light-first analytics workspace with a sidebar, evidence count card, dot chart and real source-count heatmap. Verified light/dark modes, industry drilldown, watchlist, prediction history and 390px mobile layout.
 
 - Context.dev fast discovery is the default research mode. Firecrawl Local remains available with --deep and scrape:known. Added bounded concurrency, 60-day date filter, timeout and three contract tests. Reviewed six primary sources with Context.dev separately.
+
+- Six reviewed Context.dev sources synced into the production Convex database: 15 total sources, 14 reviewed, one timestamped pending forecast and one Firecrawl retrieval proof. All 11 tests and production build passed; Context.dev remains the primary research provider.

@@ -4,19 +4,19 @@
 - **Tagline:** Spot emerging investment trends. Understand the evidence, risks and predictions before you invest.
 - **Live URL:** https://befitting-panther-390.convex.site
 - **Public GitHub URL:** https://github.com/TeddyJubu/TrendRadar
-- **Partner stack:** Convex + Firecrawl; Context.dev is an additional research provider.
+- **Partner stack:** Convex + Firecrawl; Context.dev is the primary research provider.
 
 ## Description (paste into submission)
 
 TrendRadar makes emerging investment themes easier to research without relying on opaque AI stock tips. It tracks five curated themes, gathers dated primary-source evidence, links each thesis to its sources and explicitly shows what could invalidate it. A deterministic momentum score becomes an experimental 30-day evidence forecast, with its date, baseline and source URLs locked in an auditable ledger. Outcomes are resolved only after the prediction matures and data coverage has been checked.
 
-Convex hosts the frontend, holds the evidence and forecast ledger, and keeps the dashboard reactive. Firecrawl Local retrieves selected source pages without a paid per-scrape cloud call; the app stores a content hash and retrieval metadata as proof. Context.dev finds candidate sources. Shared research and caching permit a low-cost product rather than expensive, separate research per user. The prototype reports evidence momentum, not financial returns or trading recommendations.
+Convex hosts the frontend, holds the evidence and forecast ledger, and keeps the dashboard reactive. Firecrawl Local retrieves selected source pages without a paid per-scrape cloud call; the app stores a content hash and retrieval metadata as proof. Context.dev is the default fast discovery and review path; Firecrawl Local is optional for deeper retrieval. The live database now has 15 source records, of which 14 have been reviewed. Shared research and caching permit a low-cost product rather than expensive, separate research per user. The prototype reports evidence momentum, not financial returns or trading recommendations.
 
 ## How it uses the sponsors
 
 - **Convex:** indexed evidence, immutable forecast/outcome records, verified ingestion and realtime dashboard updates.
 - **Firecrawl:** real local API call retrieves a known public page; records its SHA-256 and page length in Convex.
-- **Context.dev (additional):** public source discovery and review corpus; API key needed to run automated discovery independently.
+- **Context.dev (primary research):** public source discovery and review corpus; API key needed to run automated discovery independently.
 
 ## 60–90 second demo walkthrough
 
