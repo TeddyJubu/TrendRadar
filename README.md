@@ -42,7 +42,7 @@ npm run seed:release
 ## Research pipeline
 
 ```text
-Context.dev search -> fixed public-source allowlists -> Firecrawl Local scrape
+Context.dev fast search -> fixed public-source allowlists -> optional Firecrawl Local scrape
    -> source-linked review -> Convex evidence -> deterministic scoring
    -> append-only dated forecast -> confirmed collection -> immutable outcome
 ```
@@ -50,8 +50,8 @@ Context.dev search -> fixed public-source allowlists -> Firecrawl Local scrape
 1. Set `CONTEXT_DEV_API_KEY` in .env.local to use the Context.dev REST search endpoint. Never expose it to the client or repository.
 2. Install the [official Firecrawl Local](https://github.com/firecrawl/firecrawl/tree/main/apps/local) binary. Run `FIRECRAWL_CLOUD=off firecrawl-local serve --host 127.0.0.1 --port 3002`. The worker never accepts arbitrary external URLs or private-address targets.
 3. `npm run scrape:known -- ai-power` reads one preset public source using the local service, hashes its extracted Markdown and stores the retrieval record in Convex. No Context.dev key is needed for this proof.
-4. `npm run research -- ai-power` discovers and retrieves a bounded batch of sources. A five-theme run caps at five searches, three local scrapes per theme. No recurring costs or cloud fallback are enabled.
-5. `npm run review -- approved-evidence.json` ingests explicitly reviewed factual paraphrases (array of themeId, url, title, publishedAt, summary, optional provider). Merely retrieving pages does not verify their claims.
+4. `npm run research -- ai-power` discovers a bounded batch of sources using Context.dev only. Two theme searches run concurrently, with no Firecrawl calls by default. Run `npm run research -- ai-power --deep` to opt into Firecrawl Local retrieval. A five-theme run caps at five searches and three selected sources per theme. No recurring costs or cloud fallback are enabled.
+5. `npm run review -- approved-evidence.json` ingests explicitly reviewed factual paraphrases (array of themeId, url, title, publishedAt, summary, optional provider). Merely retrieving pages does not verify their claims. The checked Context.dev source batch is at `docs/research/context-2026-12-24.json`, ready for the existing review worker; it is not represented as ingested until the authenticated mutation succeeds.
 6. `npm run forecast` previews eligible forecasts. `npm run forecast -- --commit` records them once per theme per UTC calendar day. `npm run resolve -- <forecast-id> --coverage-confirmed` requires a matured forecast and verified coverage; server-side code computes the outcome rather than accepting a guessed result.
 
 ## Methodology

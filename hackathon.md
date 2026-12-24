@@ -33,3 +33,5 @@ Published the public frontend directly with Convex Static Hosting and deployed t
 - Added persistent light/dark appearance, animated source coverage donut and mini bars derived from the actual evidence dataset, and theme illustrations built with open-source IconScout Unicons. Verified both appearance modes and forecast ledger on the live Convex site; all eight tests pass.
 
 - Redesigned the dashboard to a light-first analytics workspace with a sidebar, evidence count card, dot chart and real source-count heatmap. Verified light/dark modes, industry drilldown, watchlist, prediction history and 390px mobile layout.
+
+- Context.dev fast discovery is the default research mode. Firecrawl Local remains available with --deep and scrape:known. Added bounded concurrency, 60-day date filter, timeout and three contract tests. Reviewed six primary sources with Context.dev separately.
