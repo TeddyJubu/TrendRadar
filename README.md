@@ -6,6 +6,8 @@ Most people face either expensive market research or unexplained AI stock scores
 
 ## Demo
 
+[Open the live Convex app](https://befitting-panther-390.convex.site)
+
 The app tracks five themes: AI power infrastructure, industrial robotics, semiconductor supply chains, cyber resilience, and nuclear energy. Explore a theme, save it, inspect its cited thesis and invalidation risk, and open the forecast ledger. The first **exploratory 30-day forecast** is timestamped and backed by original, dated primary sources. The ledger keeps forecasts and eventual outcomes separate. No prices, returns or forecast accuracy are invented.
 
 - Current research data: eight verified source records and one additional discovered source.
@@ -57,11 +59,11 @@ Context.dev search -> fixed public-source allowlists -> Firecrawl Local scrape
 
 ## Deployment
 
-Deploy Convex functions to a separate cloud project and seed it with the sanitized demo export. Use the public **cloud** URL as `VITE_CONVEX_URL`. A GitHub Pages workflow is ready to build and deploy, once the owner enables Pages from Actions and sets the repository variable. No private keys belong in the frontend or GitHub Pages variables. The repo will hold only public-source paraphrases, timestamps and hashes, not raw extracted pages or secrets.
+Deploy Convex functions to a separate cloud project and seed it with the sanitized demo export. Use the public **cloud** URL as `VITE_CONVEX_URL`. Convex Static Hosting serves the frontend and backend on one deployment. Run `npm run deploy` from the production release working copy, where `CONVEX_DEPLOYMENT` points to the production project. GitHub Pages remains an optional alternative. The live Convex database is https://befitting-panther-390.convex.cloud. No private keys belong in the frontend or GitHub Pages variables. The repo will hold only public-source paraphrases, timestamps and hashes, not raw extracted pages or secrets.
 
 ## Stack
 
-Convex + Firecrawl Local, Context.dev for source discovery, Vite, plain JavaScript, multiple responsive CSS design tokens and self-hosted Inter/Geist Mono. Eight deterministic tests include URL safety, time boundaries, deduplication, forecast creation/resolution and a mocked Firecrawl contract. The separate live local Firecrawl run proved retrieval and persistence. No production AI model or trading integration has been configured.
+Convex + Firecrawl Local, Context.dev for source discovery, Vite, plain JavaScript, multiple responsive CSS design tokens and self-hosted Inter/Geist Mono and IconScout Unicons (IconScout Simple License; https://github.com/Iconscout/unicons/blob/master/LICENSE). Eight deterministic tests include URL safety, time boundaries, deduplication, forecast creation/resolution and a mocked Firecrawl contract. The separate live local Firecrawl run proved retrieval and persistence. No production AI model or trading integration has been configured.
 
 ## Limitations and roadmap
 

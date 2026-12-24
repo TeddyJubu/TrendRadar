@@ -2,7 +2,7 @@
 
 - **Project name:** TrendRadar
 - **Tagline:** Evidence before hype — investment trend intelligence with a transparent forecast ledger.
-- **Live URL:** Pending owner's approval and cloud deployment.
+- **Live URL:** https://befitting-panther-390.convex.site
 - **Public GitHub URL:** https://github.com/TeddyJubu/TrendRadar
 - **Partner stack:** Convex + Firecrawl; Context.dev is an additional research provider.
 
@@ -10,7 +10,7 @@
 
 TrendRadar makes emerging investment themes easier to research without relying on opaque AI stock tips. It tracks five curated themes, gathers dated primary-source evidence, links each thesis to its sources and explicitly shows what could invalidate it. A deterministic momentum score becomes an experimental 30-day evidence forecast, with its date, baseline and source URLs locked in an auditable ledger. Outcomes are resolved only after the prediction matures and data coverage has been checked.
 
-Convex holds the evidence and forecast ledger and keeps the dashboard reactive. Firecrawl Local retrieves selected source pages without a paid per-scrape cloud call; the app stores a content hash and retrieval metadata as proof. Context.dev finds candidate sources. Shared research and caching permit a low-cost product rather than expensive, separate research per user. The prototype reports evidence momentum, not financial returns or trading recommendations.
+Convex hosts the frontend, holds the evidence and forecast ledger, and keeps the dashboard reactive. Firecrawl Local retrieves selected source pages without a paid per-scrape cloud call; the app stores a content hash and retrieval metadata as proof. Context.dev finds candidate sources. Shared research and caching permit a low-cost product rather than expensive, separate research per user. The prototype reports evidence momentum, not financial returns or trading recommendations.
 
 ## How it uses the sponsors
 
@@ -35,6 +35,6 @@ Convex holds the evidence and forecast ledger and keeps the dashboard reactive. 
 - [x] Reproducible install, tests and build, dated source snapshot.
 - [x] Build log and submission copy.
 - [x] Public repository approved and created.
-- [ ] Live cloud app URL; deployment authorization pending.
-- [ ] Verify the public demo loads, uses correct cloud deployment and exposes no secrets.
+- [x] Live cloud app URL on Convex Static Hosting.
+- [x] Verified public demo loads, subscribes to the production cloud database and includes no private writer key.
 - [ ] Owner submits via Build Break with accurate project and partner details.
