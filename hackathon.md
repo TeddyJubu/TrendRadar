@@ -12,7 +12,7 @@
 - **Auth:** none (public read-only dashboard, private token-gated ingestion)
 - **AI models:** none
 - **Started:** 2026-12-24T18:49:48Z
-- **Last updated:** 2026-12-24T19:38:42Z
+- **Last updated:** 2026-12-25
 
 ## Partner evidence
 
@@ -41,3 +41,8 @@ Published the public frontend directly with Convex Static Hosting and deployed t
 - Added public one-click Context.dev discovery, a transactional five-search/day global quota and per-theme cooldown, server-side secret, and a public run receipt. New candidates remain unreviewed. Deployed Convex action and verified unconfigured behavior without spending credits; 13 tests and production build passed.
 
 - Added 11 more reviewed public-source records, bringing live Convex evidence to 26 total/25 reviewed. Frozen 22-source retrospective corpus; nine eligible of ten cases, one abstention, 9/9 matches for both the rule and a simple no-decline baseline (0 pp lift). No predictive advantage claimed. Added dedicated Evaluation view and linkable pages. 16 tests pass.
+
+### 2026-12-25 – production research and contest presentation
+
+- Saved a server-only Context.dev API credential in the existing production Convex deployment (not in the repository or frontend). Triggered one bounded live AI power infrastructure discovery action through the production Convex client; it returned `status:complete, found:0, added:0`. No eligible new source was returned, and existing evidence remained unchanged. This verifies the production integration, not predictive accuracy.
+- Added a 90-second judge walkthrough to the README and a public, viewer-only 60-second screen demo link to the existing Build Break Week 2 entry. The contest confirmed the edit was saved and returned to review.
