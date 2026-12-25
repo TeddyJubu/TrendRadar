@@ -44,4 +44,4 @@ The Evaluation page holds a frozen publication-date replay of 22 dated primary s
 - [x] Week 2 entry submitted and visible in the contest gallery.
 - [x] Configure the production Context.dev secret and verify one live discovery request (completed, zero eligible results).
 - [x] Attach the public 60-second demo video to the Week 2 entry; saved and returned to review.
-- [ ] Upload the prepared optional thumbnail.
+- [x] Upload the 1920px-wide optional thumbnail; Build Break confirmed the entry was saved with its image and demo link.
