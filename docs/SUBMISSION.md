@@ -1,4 +1,4 @@
-# Build Break submission draft
+# Build Break submission and demo
 
 - **Project name:** TrendRadar
 - **Tagline:** Spot emerging investment trends. Understand the evidence, risks and predictions before you invest.
@@ -41,4 +41,6 @@ The Evaluation page holds a frozen publication-date replay of 22 dated primary s
 - [x] Public repository approved and created.
 - [x] Live cloud app URL on Convex Static Hosting.
 - [x] Verified public demo loads, subscribes to the production cloud database and includes no private writer key.
-- [ ] Owner submits via Build Break with accurate project and partner details.
+- [x] Week 2 entry submitted and visible in the contest gallery.
+- [ ] Configure the production Context.dev secret and verify one live discovery request.
+- [ ] Attach the prepared demo video and thumbnail to the gallery entry.
