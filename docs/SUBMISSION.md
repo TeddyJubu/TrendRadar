@@ -16,11 +16,11 @@ Convex hosts the frontend, holds the evidence and forecast ledger, and keeps the
 
 - **Convex:** indexed evidence, immutable forecast/outcome records, verified ingestion and realtime dashboard updates.
 - **Firecrawl:** real local API call retrieves a known public page; records its SHA-256 and page length in Convex.
-- **Context.dev (primary research):** public source discovery and review corpus; API key needed to run automated discovery independently.
+- **Context.dev (primary research):** public source discovery and review corpus; the production discovery action now authenticates using a server-side secret.
 
 ## Validation update
 
-The Evaluation page holds a frozen publication-date replay of 22 dated primary sources. Nine of ten candidate cases have sufficient source coverage; one abstains. Both the model and the no-decline baseline match nine of nine, showing no incremental predictive skill on this sparse retrospective sample. The live forecast ledger remains unresolved. The Research now control runs a bounded Context.dev search once its private server key is configured; new candidates remain unreviewed.
+The Evaluation page holds a frozen publication-date replay of 22 dated primary sources. Nine of ten candidate cases have sufficient source coverage; one abstains. Both the model and the no-decline baseline match nine of nine, showing no incremental predictive skill on this sparse retrospective sample. The live forecast ledger remains unresolved. The Research now control runs a bounded Context.dev search from production; a Dec 25 request completed successfully with zero eligible new sources. New candidates remain unreviewed.
 
 ## 60–90 second demo walkthrough
 
@@ -42,5 +42,6 @@ The Evaluation page holds a frozen publication-date replay of 22 dated primary s
 - [x] Live cloud app URL on Convex Static Hosting.
 - [x] Verified public demo loads, subscribes to the production cloud database and includes no private writer key.
 - [x] Week 2 entry submitted and visible in the contest gallery.
-- [ ] Configure the production Context.dev secret and verify one live discovery request.
-- [ ] Attach the prepared demo video and thumbnail to the gallery entry.
+- [x] Configure the production Context.dev secret and verify one live discovery request (completed, zero eligible results).
+- [x] Attach the public 60-second demo video to the Week 2 entry; saved and returned to review.
+- [ ] Upload the prepared optional thumbnail.
