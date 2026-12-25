@@ -4,6 +4,23 @@
 
 Most people face either expensive market research or unexplained AI stock scores. TrendRadar takes a narrower, affordable approach: track curated themes, inspect original evidence and see the exact measurement behind each forecast. It does not recommend trades or pretend to forecast returns.
 
+## Judge's 90-second walkthrough
+
+[**Open the live dashboard →**](https://befitting-panther-390.convex.site/) · [Build log](hackathon.md) · [CI checks](https://github.com/TeddyJubu/TrendRadar/actions/workflows/ci.yml)
+
+No account or API key is needed to inspect the existing live research.
+
+| Check | What to look for |
+| --- | --- |
+| [**1. Discover a theme**](https://befitting-panther-390.convex.site/#theme=ai-power) | AI power infrastructure: dated primary sources, two comparison windows, opportunity and downside. |
+| [**2. Verify partner integration**](https://befitting-panther-390.convex.site/#theme=ai-power) | Expand “How we retrieved this source (Firecrawl Local)” under EIA's data center server energy use record. The stored timestamp, 13,692 extracted characters and SHA-256 show a real retrieval, not a placeholder. |
+| [**3. Follow a forecast**](https://befitting-panther-390.convex.site/#ledger) | The recorded forecast stays pending until its target window matures and collection coverage is verified. |
+| [**4. Challenge the method**](https://befitting-panther-390.convex.site/#evaluation) | Nine eligible retrospective cases; the heuristic and simple baseline tie. We disclose the lack of demonstrated incremental skill. |
+
+**Why the stack matters:** Convex serves the app, maintains the reactive evidence and forecast ledger and enforces the research quota ([schema](convex/schema.js), [queries and mutations](convex/radar.js), [discovery action](convex/researchActions.js)). Firecrawl Local provides reproducible source extraction ([adapter](scripts/firecrawl-local.mjs), [worker](scripts/scrape-known.mjs)). Context.dev supplies fast discovery; independent one-click discovery is implemented but requires a private production API key before it can make requests.
+
+**Designed for affordable research:** every user reads the same reviewed evidence rather than triggering their own expensive research run. No production LLM calls, market-data subscription or recurring scraping job is required to view the dashboard. Discovery is capped at five attempts per UTC day across the deployment. This is a cost-control design, not a verified commercial price or savings claim.
+
 ## Demo
 
 [Open the live Convex app](https://befitting-panther-390.convex.site)
