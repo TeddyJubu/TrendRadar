@@ -1,0 +1,59 @@
+{
+  "protocolId": "research-attention-arxiv-v1",
+  "development": {
+    "cases": 180,
+    "scores": {
+      "last": 0.986053639846743,
+      "seasonal-last": 0.9295785440613025,
+      "mean3": 0.8300510855683263,
+      "mean6": 0.7779885057471266,
+      "ewma": 0.7886922871366456,
+      "damped-trend": 0.9635504469987232,
+      "seasonal-blend": 0.8131226053639856
+    },
+    "chosen": "mean6",
+    "baseline": "seasonal-last"
+  },
+  "holdout": {
+    "cases": 120,
+    "months": 24,
+    "baseline": 1.57183908045977,
+    "candidate": 1.1648659003831414,
+    "relativeImprovementPercent": 25.89152955514931,
+    "interval95Percent": [
+      18.57341465602294,
+      32.02266012852924
+    ],
+    "subgroups": {
+      "ai-power": {
+        "baseline": 1.4583333333333333,
+        "candidate": 1.1319444444444444,
+        "improvement": 22.38095238095238
+      },
+      "cyber": {
+        "baseline": 1.2758620689655176,
+        "candidate": 0.813218390804598,
+        "improvement": 36.261261261261254
+      },
+      "nuclear": {
+        "baseline": 1.0000000000000002,
+        "candidate": 0.9277777777777777,
+        "improvement": 7.22222222222225
+      },
+      "robotics": {
+        "baseline": 2.0833333333333335,
+        "candidate": 1.5833333333333333,
+        "improvement": 24.000000000000007
+      },
+      "semis": {
+        "baseline": 2.0416666666666665,
+        "candidate": 1.3680555555555556,
+        "improvement": 32.99319727891156
+      }
+    },
+    "noRegression": true,
+    "meetsExploratoryTarget": true
+  },
+  "productionPromotion": false,
+  "warning": "Current arXiv search metadata can include revised titles and retrospective indexing; not an as-of archive. Topics fixed after one aggregate robotics-count feasibility query and a discarded fuzzy Crossref pilot, not after inspection of arXiv monthly outcomes. Publications are only one research-attention proxy."
+}

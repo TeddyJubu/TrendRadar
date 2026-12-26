@@ -1,0 +1,21 @@
+{
+  "id": "research-attention-arxiv-v1",
+  "target": "Monthly count of distinct arXiv records matching a fixed title query and first submission month; not investment returns or adoption",
+  "source": "https://export.arxiv.org/api/query",
+  "collectionStart": "2020-01",
+  "collectionEnd": "2025-12",
+  "developmentEnd": "2023-12",
+  "holdoutStart": "2024-01",
+  "minHistory": 12,
+  "series": {
+    "ai-power": "(ti:\"data center\" OR ti:\"data centre\") AND (ti:energy OR ti:power OR ti:electricity)",
+    "robotics": "(ti:\"industrial robot\" OR ti:\"industrial robotics\" OR ti:\"robotic assembly\")",
+    "semis": "(ti:chiplet OR ti:\"advanced packaging\" OR ti:\"semiconductor packaging\")",
+    "cyber": "(ti:\"cyber resilience\" OR ti:\"cyber security\" OR ti:cybersecurity)",
+    "nuclear": "(ti:\"nuclear energy\" OR ti:\"nuclear power\" OR ti:\"small modular reactor\")"
+  },
+  "modelCandidates": ["last", "seasonal-last", "mean3", "mean6", "ewma", "damped-trend", "seasonal-blend"],
+  "selection": "Select one candidate using development-only aggregate macro MAE scaled by each series' first 12 months mean (floor 1); freeze then evaluate holdout once. Compare with stronger development baseline of last and seasonal-last.",
+  "promotionTarget": "At least 5% relative reduction in macro scaled MAE versus champion on same holdout cases, no >10% subgroup regression, uncertainty reported; historical exploratory evidence alone cannot promote live forecast.",
+  "limitations": "Current arXiv search metadata can include revised titles and retrospective indexing; not an as-of archive. Topics fixed after one aggregate robotics-count feasibility query and a discarded fuzzy Crossref pilot, not after inspection of arXiv monthly outcomes. Publications are only one research-attention proxy."
+}
