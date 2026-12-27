@@ -1,0 +1,19 @@
+{
+  "id": "research-attention-arxiv-v2",
+  "frozenAt": "2026-12-27T04:39:00Z",
+  "parentProtocol": "research-attention-arxiv-v1",
+  "parentCommit": "50180dd3430f9fd8dc36c92bbeb2d8d95ff0e869",
+  "target": "Next calendar month's distinct arXiv first-submission records matching the five fixed v1 title queries.",
+  "hypothesis": "Longer-window smoothing reduces volatility in monthly research attention counts at negligible compute cost.",
+  "development": "2021-01 through 2023-12 only, 180 matched cases; 2024-2025 previously spent and excluded from selection.",
+  "developmentScores": {"mean6":0.7779885057471257,"mean12":0.751740102171136,"blend3and12":0.7712563856960405,"median6":0.7775478927203071,"tsb25":0.7644497036963291,"shrink6":0.7647994203290894},
+  "candidate": "mean12",
+  "champion": "mean6",
+  "collectionStart": "2026-01",
+  "collectionEnd": "2026-10",
+  "evaluation": "One-step rolling origins, window includes v1 historical counts and previously observed 2026 months. Scale by fixed 2020 theme mean floored at one. October cutoff leaves Nov-Dec uninspected and allows publication/index lag. Five complete themes x ten months = 50 paired forecasts.",
+  "promotion": "Research-only promotion requires at least 5% relative macro scaled MAE reduction, every theme candidate loss <=110% champion loss, and lower bound of paired 95% circular 3-month block bootstrap >0. No promotion on incomplete data, zero baseline loss, or failed gates. Ten months are a small retrospective sample; prospective validation remains mandatory.",
+  "spec": "mean12 averages last 12 observations; mean6 last 6. Alternatives defined in selection-v2.mjs. Source queries frozen in protocol.json. Reuse v1 snapshot exactly, collect separate 2026 source IDs and page hashes. No changing model or thresholds after looking at 2026 counts.",
+  "sources": ["https://arxiv.org/html/2304.03092v4","https://arxiv.org/abs/1307.6102v2","https://pmc.ncbi.nlm.nih.gov/articles/PMC8629246/"],
+  "limitations": "Retrospective current metadata, five selected themes, publication count not commercial adoption or investment returns. Ten dates, dependence across themes; bootstrap interval exploratory. No extra model/API inference cost."
+}
