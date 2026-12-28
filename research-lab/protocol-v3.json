@@ -1,0 +1,16 @@
+{
+  "id": "research-attention-distribution-v3",
+  "frozenAt": "2026-12-28",
+  "target": "Monthly distinct arXiv first-submission counts, same five title queries as v1, not financial returns.",
+  "hypothesis": "Negative-binomial dispersion estimated from past twelve counts improves uncertainty forecasts over a Poisson with the same mean.",
+  "baseline": "poisson",
+  "candidate": "negative-binomial",
+  "development": "2021-02 through 2023-12, 175 matched forecasts; 2024 onward excluded from development scoring.",
+  "timing": "Predict each target before its first UTC day, only use complete source snapshots through the month two months before target; e.g. January 2027 uses history through November 2026. Store issuance UTC, input hashes, cases, distributions and code commit. If timely complete source data unavailable, abstain and record missing rather than zero. Never backdate issuance or impute an outcome.",
+  "primary": "Macro discrete CRPS divided per theme by 2020 mean floored at one. Same point mean (last six usable months, floor 0.1) for both methods. NB shape from sample variance of last twelve counts, floor 1, Poisson fallback if no overdispersion or shape >=1e6.",
+  "secondary": "Brier score for zero count, empirical central 80/95 percent interval coverage and mean width, per-theme scores.",
+  "developmentGate": "At least 5 percent lower primary error; no more than 10 percent degradation for any theme. If not met, keep baseline; do not spend prospective holdout on this candidate or claim improvement.",
+  "prospectiveGate": "For future qualifying candidate: minimum six complete monthly issue cohorts (30 paired cases), all issued before outcome, same coverage, >=5 percent lower primary error, each theme <=110 percent baseline loss and lower paired circular 3-month block bootstrap bound >0. Report calibration, widths and missing rates. Research only. Do not use twice after observing outcomes.",
+  "sources": ["https://arxiv.org/html/2409.19839v5","https://otexts.com/fpp3/toolbox.html","https://pmc.ncbi.nlm.nih.gov/articles/PMC8629246/"],
+  "status": "Development gate failed; no prospective experiment opened for this candidate. Cycle 2 remains separate and untouched."
+}

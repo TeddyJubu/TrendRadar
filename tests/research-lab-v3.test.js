@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parameters,distribution,scores,development} from '../research-lab/distribution-v3.mjs';
+import fs from 'node:fs';
+const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url)));
+test('poisson CDF matches known analytic values and is monotone',()=>{const c=distribution({mu:2,r:null},5);assert.ok(Math.abs(c[0]-Math.exp(-2))<1e-14);assert.ok(Math.abs(c[1]-3*Math.exp(-2))<1e-14);assert.ok(c.every((v,i)=>v>=0&&v<=1&&(i===0||v>=c[i-1])));assert.ok(c.at(-1)>1-1e-12);});
+test('negative binomial shape 1 is geometric with mean 2',()=>{const c=distribution({mu:2,r:1},4);assert.ok(Math.abs(c[0]-1/3)<1e-14);assert.ok(Math.abs(c[1]-5/9)<1e-14);});
+test('dispersion cannot change the point mean or consume future outcomes',()=>{const h=[0,0,0,100,0,0,0,0,100,0,0,0];assert.equal(parameters(h,'poisson').mu,parameters(h,'negative-binomial').mu);assert.ok(parameters(h,'negative-binomial').r>=1);assert.equal(parameters(Array(12).fill(0),'negative-binomial').r,null);assert.throws(()=>parameters([...h,-1],'poisson'));});
+test('discrete CRPS and Brier match geometric analytic case',()=>{const s=scores({mu:2,r:1},0);assert.ok(Math.abs(s.crps-.8)<1e-10);assert.ok(Math.abs(s.brierZero-4/9)<1e-12);assert.ok(s.width95>=s.width80);});
+test('development has fixed 175 paired cases and frozen reported loss',()=>{const r=development(read('../research-lab/protocol.json'),read('../research-lab/arxiv-snapshot.json'));const frozen=read('../research-lab/development-v3.json');assert.deepEqual(r,frozen);assert.equal(r.results.poisson.cases,175);assert.equal(r.results['negative-binomial'].cases,175);assert.ok(r.relativeCrpsImprovementPercent<5);});

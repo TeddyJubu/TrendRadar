@@ -1,0 +1,38 @@
+{
+  "scope": "development only; Jan 2024 onward excluded from scoring",
+  "results": {
+    "poisson": {
+      "cases": 175,
+      "scaledCrps": 0.5411791979503252,
+      "brierZero": 0.1935330501701225,
+      "cover80": 0.8628571428571429,
+      "width80": 3.177142857142857,
+      "cover95": 0.9371428571428572,
+      "width95": 4.742857142857143,
+      "subgroups": {
+        "ai-power": 0.4354222024714911,
+        "cyber": 0.4728277099795928,
+        "nuclear": 0.47918638065372404,
+        "robotics": 0.7909538723241041,
+        "semis": 0.5275058243227135
+      }
+    },
+    "negative-binomial": {
+      "cases": 175,
+      "scaledCrps": 0.5403830941060769,
+      "brierZero": 0.19299342030035183,
+      "cover80": 0.88,
+      "width80": 3.605714285714286,
+      "cover95": 0.9542857142857143,
+      "width95": 5.474285714285714,
+      "subgroups": {
+        "ai-power": 0.43554994340993136,
+        "cyber": 0.48136850389414393,
+        "nuclear": 0.4748621388658642,
+        "robotics": 0.7832597836333447,
+        "semis": 0.5268751007270991
+      }
+    }
+  },
+  "relativeCrpsImprovementPercent": 0.14710540376708936
+}
