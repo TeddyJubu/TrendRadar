@@ -36,3 +36,10 @@ test('v2 does not promote against perfect zero-loss baseline',()=>{
  for(const v of Object.values(zero.series)){v.total=0;v.records=[];v.pages=[{entries:0,sha256:'a'.repeat(64),observedAt:'2026-12-27T00:00:00Z'}];for(const m of Object.keys(v.counts))v.counts[m]=0;}
  const r=evaluateV2(v1,zero,freeze,fixture(0));assert.equal(r.relativeImprovementPercent,null);assert.equal(r.meetsTarget,false);assert.equal(r.researchChampion,'mean6');
 });
+test('v2 frozen 2026 evaluation reproduces rejection and keeps the champion',()=>{
+ const actual=evaluateV2(v1,old,freeze,read('arxiv-snapshot-v2.json'));
+ assert.deepEqual(actual,read('results-v2.json'));
+ assert.equal(actual.records,368);assert.equal(actual.cases,50);
+ assert.equal(actual.noRegression,false);assert.equal(actual.meetsTarget,false);
+ assert.equal(actual.researchChampion,'mean6');assert.equal(actual.productionPromotion,false);
+});

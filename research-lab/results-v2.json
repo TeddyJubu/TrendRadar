@@ -1,0 +1,549 @@
+{
+  "protocolId": "research-attention-arxiv-v2",
+  "champion": "mean6",
+  "candidate": "mean12",
+  "cases": 50,
+  "months": 10,
+  "records": 368,
+  "baseline": 1.8206436781609197,
+  "candidateLoss": 1.8768735632183913,
+  "relativeImprovementPercent": -3.0884618298442073,
+  "interval95Percent": [
+    -11.627056672760526,
+    8.483048391770486
+  ],
+  "subgroups": {
+    "ai-power": {
+      "baseline": 2.85,
+      "candidate": 3.75,
+      "relativeImprovementPercent": -31.578947368421048
+    },
+    "cyber": {
+      "baseline": 1.096551724137931,
+      "candidate": 0.9810344827586208,
+      "relativeImprovementPercent": 10.534591194968538
+    },
+    "nuclear": {
+      "baseline": 0.8399999999999999,
+      "candidate": 0.8533333333333333,
+      "relativeImprovementPercent": -1.5873015873015979
+    },
+    "robotics": {
+      "baseline": 1.5833333333333333,
+      "candidate": 1.525,
+      "relativeImprovementPercent": 3.6842105263157907
+    },
+    "semis": {
+      "baseline": 2.7333333333333334,
+      "candidate": 2.2749999999999995,
+      "relativeImprovementPercent": 16.76829268292685
+    }
+  },
+  "noRegression": false,
+  "meetsTarget": false,
+  "researchChampion": "mean6",
+  "productionPromotion": false,
+  "warning": "Retrospective current metadata, five selected themes, publication count not commercial adoption or investment returns. Ten dates, dependence across themes; bootstrap interval exploratory. No extra model/API inference cost.",
+  "rows": [
+    {
+      "series": "ai-power",
+      "month": "2026-01",
+      "pred": 3.6666666666666665,
+      "actual": 2,
+      "loss": 1.6666666666666665,
+      "championPrediction": 3.6666666666666665,
+      "candidatePrediction": 2.4166666666666665,
+      "candidateLoss": 0.4166666666666665
+    },
+    {
+      "series": "ai-power",
+      "month": "2026-02",
+      "pred": 3.6666666666666665,
+      "actual": 2,
+      "loss": 1.6666666666666665,
+      "championPrediction": 3.6666666666666665,
+      "candidatePrediction": 2.5833333333333335,
+      "candidateLoss": 0.5833333333333335
+    },
+    {
+      "series": "ai-power",
+      "month": "2026-03",
+      "pred": 3.3333333333333335,
+      "actual": 5,
+      "loss": 1.6666666666666665,
+      "championPrediction": 3.3333333333333335,
+      "candidatePrediction": 2.5833333333333335,
+      "candidateLoss": 2.4166666666666665
+    },
+    {
+      "series": "ai-power",
+      "month": "2026-04",
+      "pred": 4,
+      "actual": 4,
+      "loss": 0,
+      "championPrediction": 4,
+      "candidatePrediction": 2.9166666666666665,
+      "candidateLoss": 1.0833333333333335
+    },
+    {
+      "series": "ai-power",
+      "month": "2026-05",
+      "pred": 4.166666666666667,
+      "actual": 9,
+      "loss": 4.833333333333333,
+      "championPrediction": 4.166666666666667,
+      "candidatePrediction": 3.1666666666666665,
+      "candidateLoss": 5.833333333333334
+    },
+    {
+      "series": "ai-power",
+      "month": "2026-06",
+      "pred": 4.833333333333333,
+      "actual": 13,
+      "loss": 8.166666666666668,
+      "championPrediction": 4.833333333333333,
+      "candidatePrediction": 3.75,
+      "candidateLoss": 9.25
+    },
+    {
+      "series": "ai-power",
+      "month": "2026-07",
+      "pred": 5.833333333333333,
+      "actual": 7,
+      "loss": 1.166666666666667,
+      "championPrediction": 5.833333333333333,
+      "candidatePrediction": 4.75,
+      "candidateLoss": 2.25
+    },
+    {
+      "series": "ai-power",
+      "month": "2026-08",
+      "pred": 6.666666666666667,
+      "actual": 9,
+      "loss": 2.333333333333333,
+      "championPrediction": 6.666666666666667,
+      "candidatePrediction": 5.166666666666667,
+      "candidateLoss": 3.833333333333333
+    },
+    {
+      "series": "ai-power",
+      "month": "2026-09",
+      "pred": 7.833333333333333,
+      "actual": 13,
+      "loss": 5.166666666666667,
+      "championPrediction": 7.833333333333333,
+      "candidatePrediction": 5.583333333333333,
+      "candidateLoss": 7.416666666666667
+    },
+    {
+      "series": "ai-power",
+      "month": "2026-10",
+      "pred": 9.166666666666666,
+      "actual": 11,
+      "loss": 1.833333333333334,
+      "championPrediction": 9.166666666666666,
+      "candidatePrediction": 6.583333333333333,
+      "candidateLoss": 4.416666666666667
+    },
+    {
+      "series": "cyber",
+      "month": "2026-01",
+      "pred": 22.833333333333332,
+      "actual": 13,
+      "loss": 2.0344827586206895,
+      "championPrediction": 22.833333333333332,
+      "candidatePrediction": 21.5,
+      "candidateLoss": 1.7586206896551726
+    },
+    {
+      "series": "cyber",
+      "month": "2026-02",
+      "pred": 22.333333333333332,
+      "actual": 19,
+      "loss": 0.6896551724137929,
+      "championPrediction": 22.333333333333332,
+      "candidatePrediction": 21.583333333333332,
+      "candidateLoss": 0.5344827586206894
+    },
+    {
+      "series": "cyber",
+      "month": "2026-03",
+      "pred": 21.5,
+      "actual": 17,
+      "loss": 0.9310344827586208,
+      "championPrediction": 21.5,
+      "candidatePrediction": 21.75,
+      "candidateLoss": 0.9827586206896552
+    },
+    {
+      "series": "cyber",
+      "month": "2026-04",
+      "pred": 19.833333333333332,
+      "actual": 19,
+      "loss": 0.17241379310344804,
+      "championPrediction": 19.833333333333332,
+      "candidatePrediction": 21.416666666666668,
+      "candidateLoss": 0.5000000000000002
+    },
+    {
+      "series": "cyber",
+      "month": "2026-05",
+      "pred": 17.833333333333332,
+      "actual": 27,
+      "loss": 1.8965517241379315,
+      "championPrediction": 17.833333333333332,
+      "candidatePrediction": 21.333333333333332,
+      "candidateLoss": 1.1724137931034486
+    },
+    {
+      "series": "cyber",
+      "month": "2026-06",
+      "pred": 19.833333333333332,
+      "actual": 26,
+      "loss": 1.2758620689655176,
+      "championPrediction": 19.833333333333332,
+      "candidatePrediction": 21,
+      "candidateLoss": 1.0344827586206897
+    },
+    {
+      "series": "cyber",
+      "month": "2026-07",
+      "pred": 20.166666666666668,
+      "actual": 18,
+      "loss": 0.4482758620689658,
+      "championPrediction": 20.166666666666668,
+      "candidatePrediction": 21.5,
+      "candidateLoss": 0.7241379310344828
+    },
+    {
+      "series": "cyber",
+      "month": "2026-08",
+      "pred": 21,
+      "actual": 27,
+      "loss": 1.2413793103448276,
+      "championPrediction": 21,
+      "candidatePrediction": 21.666666666666668,
+      "candidateLoss": 1.1034482758620687
+    },
+    {
+      "series": "cyber",
+      "month": "2026-09",
+      "pred": 22.333333333333332,
+      "actual": 23,
+      "loss": 0.13793103448275887,
+      "championPrediction": 22.333333333333332,
+      "candidatePrediction": 21.916666666666668,
+      "candidateLoss": 0.22413793103448254
+    },
+    {
+      "series": "cyber",
+      "month": "2026-10",
+      "pred": 23.333333333333332,
+      "actual": 13,
+      "loss": 2.1379310344827585,
+      "championPrediction": 23.333333333333332,
+      "candidatePrediction": 21.583333333333332,
+      "candidateLoss": 1.7758620689655171
+    },
+    {
+      "series": "nuclear",
+      "month": "2026-01",
+      "pred": 1.1666666666666667,
+      "actual": 1,
+      "loss": 0.1333333333333334,
+      "championPrediction": 1.1666666666666667,
+      "candidatePrediction": 1.5833333333333333,
+      "candidateLoss": 0.4666666666666666
+    },
+    {
+      "series": "nuclear",
+      "month": "2026-02",
+      "pred": 1.1666666666666667,
+      "actual": 1,
+      "loss": 0.1333333333333334,
+      "championPrediction": 1.1666666666666667,
+      "candidatePrediction": 1.4166666666666667,
+      "candidateLoss": 0.33333333333333337
+    },
+    {
+      "series": "nuclear",
+      "month": "2026-03",
+      "pred": 1,
+      "actual": 2,
+      "loss": 0.8,
+      "championPrediction": 1,
+      "candidatePrediction": 1.5,
+      "candidateLoss": 0.4
+    },
+    {
+      "series": "nuclear",
+      "month": "2026-04",
+      "pred": 1.1666666666666667,
+      "actual": 0,
+      "loss": 0.9333333333333333,
+      "championPrediction": 1.1666666666666667,
+      "candidatePrediction": 1.5833333333333333,
+      "candidateLoss": 1.2666666666666666
+    },
+    {
+      "series": "nuclear",
+      "month": "2026-05",
+      "pred": 1.1666666666666667,
+      "actual": 2,
+      "loss": 0.6666666666666666,
+      "championPrediction": 1.1666666666666667,
+      "candidatePrediction": 1.25,
+      "candidateLoss": 0.6
+    },
+    {
+      "series": "nuclear",
+      "month": "2026-06",
+      "pred": 1.1666666666666667,
+      "actual": 3,
+      "loss": 1.4666666666666666,
+      "championPrediction": 1.1666666666666667,
+      "candidatePrediction": 1.25,
+      "candidateLoss": 1.4
+    },
+    {
+      "series": "nuclear",
+      "month": "2026-07",
+      "pred": 1.5,
+      "actual": 0,
+      "loss": 1.2,
+      "championPrediction": 1.5,
+      "candidatePrediction": 1.3333333333333333,
+      "candidateLoss": 1.0666666666666667
+    },
+    {
+      "series": "nuclear",
+      "month": "2026-08",
+      "pred": 1.3333333333333333,
+      "actual": 3,
+      "loss": 1.3333333333333335,
+      "championPrediction": 1.3333333333333333,
+      "candidatePrediction": 1.25,
+      "candidateLoss": 1.4
+    },
+    {
+      "series": "nuclear",
+      "month": "2026-09",
+      "pred": 1.6666666666666667,
+      "actual": 1,
+      "loss": 0.5333333333333334,
+      "championPrediction": 1.6666666666666667,
+      "candidatePrediction": 1.3333333333333333,
+      "candidateLoss": 0.2666666666666666
+    },
+    {
+      "series": "nuclear",
+      "month": "2026-10",
+      "pred": 1.5,
+      "actual": 3,
+      "loss": 1.2,
+      "championPrediction": 1.5,
+      "candidatePrediction": 1.3333333333333333,
+      "candidateLoss": 1.3333333333333335
+    },
+    {
+      "series": "robotics",
+      "month": "2026-01",
+      "pred": 3.3333333333333335,
+      "actual": 0,
+      "loss": 3.3333333333333335,
+      "championPrediction": 3.3333333333333335,
+      "candidatePrediction": 2.5833333333333335,
+      "candidateLoss": 2.5833333333333335
+    },
+    {
+      "series": "robotics",
+      "month": "2026-02",
+      "pred": 3.1666666666666665,
+      "actual": 3,
+      "loss": 0.16666666666666652,
+      "championPrediction": 3.1666666666666665,
+      "candidatePrediction": 2.5,
+      "candidateLoss": 0.5
+    },
+    {
+      "series": "robotics",
+      "month": "2026-03",
+      "pred": 2.8333333333333335,
+      "actual": 3,
+      "loss": 0.16666666666666652,
+      "championPrediction": 2.8333333333333335,
+      "candidatePrediction": 2.5833333333333335,
+      "candidateLoss": 0.4166666666666665
+    },
+    {
+      "series": "robotics",
+      "month": "2026-04",
+      "pred": 2.3333333333333335,
+      "actual": 2,
+      "loss": 0.3333333333333335,
+      "championPrediction": 2.3333333333333335,
+      "candidatePrediction": 2.6666666666666665,
+      "candidateLoss": 0.6666666666666665
+    },
+    {
+      "series": "robotics",
+      "month": "2026-05",
+      "pred": 2,
+      "actual": 2,
+      "loss": 0,
+      "championPrediction": 2,
+      "candidatePrediction": 2.75,
+      "candidateLoss": 0.75
+    },
+    {
+      "series": "robotics",
+      "month": "2026-06",
+      "pred": 1.8333333333333333,
+      "actual": 4,
+      "loss": 2.166666666666667,
+      "championPrediction": 1.8333333333333333,
+      "candidatePrediction": 2.8333333333333335,
+      "candidateLoss": 1.1666666666666665
+    },
+    {
+      "series": "robotics",
+      "month": "2026-07",
+      "pred": 2.3333333333333335,
+      "actual": 1,
+      "loss": 1.3333333333333335,
+      "championPrediction": 2.3333333333333335,
+      "candidatePrediction": 2.8333333333333335,
+      "candidateLoss": 1.8333333333333335
+    },
+    {
+      "series": "robotics",
+      "month": "2026-08",
+      "pred": 2.5,
+      "actual": 5,
+      "loss": 2.5,
+      "championPrediction": 2.5,
+      "candidatePrediction": 2.8333333333333335,
+      "candidateLoss": 2.1666666666666665
+    },
+    {
+      "series": "robotics",
+      "month": "2026-09",
+      "pred": 2.8333333333333335,
+      "actual": 8,
+      "loss": 5.166666666666666,
+      "championPrediction": 2.8333333333333335,
+      "candidatePrediction": 2.8333333333333335,
+      "candidateLoss": 5.166666666666666
+    },
+    {
+      "series": "robotics",
+      "month": "2026-10",
+      "pred": 3.6666666666666665,
+      "actual": 3,
+      "loss": 0.6666666666666665,
+      "championPrediction": 3.6666666666666665,
+      "candidatePrediction": 3,
+      "candidateLoss": 0
+    },
+    {
+      "series": "semis",
+      "month": "2026-01",
+      "pred": 3.5,
+      "actual": 2,
+      "loss": 1.5,
+      "championPrediction": 3.5,
+      "candidatePrediction": 2.5833333333333335,
+      "candidateLoss": 0.5833333333333335
+    },
+    {
+      "series": "semis",
+      "month": "2026-02",
+      "pred": 3.6666666666666665,
+      "actual": 0,
+      "loss": 3.6666666666666665,
+      "championPrediction": 3.6666666666666665,
+      "candidatePrediction": 2.6666666666666665,
+      "candidateLoss": 2.6666666666666665
+    },
+    {
+      "series": "semis",
+      "month": "2026-03",
+      "pred": 3,
+      "actual": 9,
+      "loss": 6,
+      "championPrediction": 3,
+      "candidatePrediction": 2.5833333333333335,
+      "candidateLoss": 6.416666666666666
+    },
+    {
+      "series": "semis",
+      "month": "2026-04",
+      "pred": 4.166666666666667,
+      "actual": 3,
+      "loss": 1.166666666666667,
+      "championPrediction": 4.166666666666667,
+      "candidatePrediction": 2.9166666666666665,
+      "candidateLoss": 0.08333333333333348
+    },
+    {
+      "series": "semis",
+      "month": "2026-05",
+      "pred": 4,
+      "actual": 2,
+      "loss": 2,
+      "championPrediction": 4,
+      "candidatePrediction": 2.9166666666666665,
+      "candidateLoss": 0.9166666666666665
+    },
+    {
+      "series": "semis",
+      "month": "2026-06",
+      "pred": 3.3333333333333335,
+      "actual": 7,
+      "loss": 3.6666666666666665,
+      "championPrediction": 3.3333333333333335,
+      "candidatePrediction": 3.0833333333333335,
+      "candidateLoss": 3.9166666666666665
+    },
+    {
+      "series": "semis",
+      "month": "2026-07",
+      "pred": 3.8333333333333335,
+      "actual": 7,
+      "loss": 3.1666666666666665,
+      "championPrediction": 3.8333333333333335,
+      "candidatePrediction": 3.6666666666666665,
+      "candidateLoss": 3.3333333333333335
+    },
+    {
+      "series": "semis",
+      "month": "2026-08",
+      "pred": 4.666666666666667,
+      "actual": 7,
+      "loss": 2.333333333333333,
+      "championPrediction": 4.666666666666667,
+      "candidatePrediction": 4.166666666666667,
+      "candidateLoss": 2.833333333333333
+    },
+    {
+      "series": "semis",
+      "month": "2026-09",
+      "pred": 5.833333333333333,
+      "actual": 4,
+      "loss": 1.833333333333333,
+      "championPrediction": 5.833333333333333,
+      "candidatePrediction": 4.416666666666667,
+      "candidateLoss": 0.41666666666666696
+    },
+    {
+      "series": "semis",
+      "month": "2026-10",
+      "pred": 5,
+      "actual": 3,
+      "loss": 2,
+      "championPrediction": 5,
+      "candidatePrediction": 4.583333333333333,
+      "candidateLoss": 1.583333333333333
+    }
+  ]
+}

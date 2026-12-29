@@ -1,6 +1,6 @@
 # TrendRadar scientific R&D roadmap
 
-Status: iteration 1, 2026-12-26. Research branch only; do not change contest production, ledger, or submitted claims. Research evidence is not a recommendation to buy/sell securities. Aim to be a transparent, affordable trend intelligence product, not to claim superiority before comparing representative tasks.
+Status: cycles 1–3 evaluated, 2026-12-29. Cycle 2 fresh cohort rejected mean12; mean6 remains research champion. Cycle 3 rejected the probabilistic candidate at development. Research branch only; do not change contest production, ledger, or submitted claims. Research evidence is not a recommendation to buy/sell securities. Aim to be a transparent, affordable trend intelligence product, not to claim superiority before comparing representative tasks.
 
 ## Why change the current method?
 
@@ -52,8 +52,8 @@ Reproduce: `npm test`, `node research-lab/evaluate.mjs`. Collection can be repli
 
 | Cycle | Experiment | Primary measurement, promotion target |
 |---|---|---|
-| 2 | Pre-register candidate vs mean6, ingest complete 2026 first-submission months not yet inspected; capture partial publication/index lag. Study renewal/count smoothing plus simple shrinkage or robust median. | >=5% reduced macro scaled MAE on fresh months; report paired interval and subgroup guard. Too-small sample => no promotion. |
-| 3 | Prospective distribution lab: negative binomial or empirical residual distribution, known zero vs missing, Brier for defined rise event; quantile/CRPS for counts. | Compare same task vs frozen probabilistic baseline; Brier/CRPS reduction >=5%, 80/95% interval coverage and width reported. Must collect truly future months. |
+| 2 (completed, rejected) | Pre-register candidate vs mean6, ingest complete 2026 first-submission months not yet inspected; capture partial publication/index lag. Study renewal/count smoothing plus simple shrinkage or robust median. | >=5% reduced macro scaled MAE on fresh months; report paired interval and subgroup guard. Too-small sample => no promotion. |
+| 3 (development rejected) | Prospective distribution lab: negative binomial or empirical residual distribution, known zero vs missing, Brier for defined rise event; quantile/CRPS for counts. | Compare same task vs frozen probabilistic baseline; Brier/CRPS reduction >=5%, 80/95% interval coverage and width reported. Must collect truly future months. |
 | 4 | Source panel: independent organization attribution and event-level dedup, structured evidence (grant, deployment, procurement, regulatory, research), versioned claim verification + counterevidence. | >=5% relative reduction in duplicate/error rate on a labeled blind sample; source precision and known-coverage recall guard. |
 | 5 | Multimodal signals: publication counts normalized against category totals; public investment/filing/contract dataset with availability dates. Test lagged feature ablation. | >=5% prospective error reduction vs champion, no more than 10% subgroup degradation; no claimed return accuracy. |
 | 6 | Discovery ranking: define candidate universe, measure novelty + acceleration + breadth + persistence, include dormant topics and negative controls. | Prospective precision@k, recall, lead-time; >=5% relative gain against momentum baseline without sacrificing coverage. |
