@@ -1,0 +1,31 @@
+{
+  "version": "4.0",
+  "frozenDate": "2026-12-30",
+  "task": "pairwise matching of the primary reported event, not broad topic or document similarity",
+  "hypothesis": "Canonical URL plus conservative time-gated title overlap reduces missed duplicate events without conflating distinct events.",
+  "collection": {
+    "provider": "Context.dev web search",
+    "since": "2026-12-01",
+    "until": "2026-12-28",
+    "limitPerQuery": 5,
+    "selection": "Take returned first five in rank order from each query; preserve overlapping URL occurrences, query/rank, retrieval and publication metadata. No replacement queries. Verify each distinct URL once by live source scrape. Exclude records not readable, not in relevant technology sector, ambiguous primary event or missing verified publication day in window; retain exclusion reasons.",
+    "queries": {
+      "ai-power": ["AI data center power electricity agreement announcement December 2026", "data center energy utility power supply deal December 2026 news"],
+      "robotics": ["industrial humanoid robot deployment partnership announcement December 2026", "robotics factory automation deployment news December 2026"],
+      "semiconductors": ["semiconductor chip manufacturing investment launch announcement December 2026", "chip fab advanced manufacturing semiconductor expansion news December 2026"],
+      "cyber": ["cybersecurity technology product security acquisition announcement December 2026", "enterprise cybersecurity acquisition new product launch news December 2026"],
+      "nuclear": ["advanced nuclear reactor licensing construction agreement announcement December 2026", "nuclear technology small modular reactor approval contract news December 2026"]
+    }
+  },
+  "annotation": {
+    "unit": "source occurrence; label its single dominant concrete event from original visible page and title, using action, actor and occurrence/date or specific milestone; same organization/topic/program alone insufficient.",
+    "blind": "Freeze candidate and this protocol before any collection. Freeze records with per-source factual paraphrase and event keys before running either classifier; labeler sees source text but no predicted scores or pairs. Single assistant labeler (not independent human validation), uncertain/excluded records documented; no post-score relabel or retuning. Output pairwise comparisons within each fixed query group/theme.",
+    "provenance": "Store canonical original URL, host (not independent organization), raw title, published day, source-supported short factual paraphrase, query index/rank, collection timestamp and source read response id/hash (where available); never equate separate domains with independent originating evidence. Record publisher/actor when explicit; mark claim attribution unknown where original source absent."
+  },
+  "baseline": "same canonicalUrl as src/scoring.js within theme",
+  "candidate": "baseline OR same theme and verified days <=7 apart and >=3 distinct shared informative title tokens AND (Jaccard >=0.55 OR minimum-set containment >=0.80). Distinct numeric token sets with nonempty sets on both sides must match. Tokenize lowercase Unicode words, length>=3, preserve numeric tokens, remove fixed stopwords; no fitting.",
+  "metric": "pair error rate=(FP+FN)/all labelable same-theme unordered pairs; primary relative error reduction versus URL-only.",
+  "gates": {"relativeErrorReductionMin":0.05,"precisionMin":0.9,"recallNondecrease":true,"minimumPositivePairs":20,"minimumLabelledRecords":25,"minimumThemesWithPositivePairs":3,"subgroupMaxAdditionalErrors":0,"allSourceProvenanceRetained":true,"minimumNonURLPositivePairs":10},
+  "uncertainty": "Report per-theme paired counts and descriptive leave-one-theme-out sensitivity; five groups too few for robust population CI; no promotion to live without independently labelled prospective panel.",
+  "budget": "10 fixed search calls max; one source scrape per distinct URL, no paid model calls. Zero use of past arXiv outcomes or market-return claims."
+}
