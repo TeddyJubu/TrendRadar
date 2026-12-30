@@ -1,6 +1,6 @@
 # TrendRadar scientific R&D roadmap
 
-Status: cycles 1–3 evaluated, 2026-12-29. Cycle 2 fresh cohort rejected mean12; mean6 remains research champion. Cycle 3 rejected the probabilistic candidate at development. Research branch only; do not change contest production, ledger, or submitted claims. Research evidence is not a recommendation to buy/sell securities. Aim to be a transparent, affordable trend intelligence product, not to claim superiority before comparing representative tasks.
+Status: cycles 1–4 evaluated, 2026-12-30. Cycle 4 accepted a separate research-only event matcher on a small source panel; forecast champion unchanged. Cycle 2 fresh cohort rejected mean12; mean6 remains research champion. Cycle 3 rejected the probabilistic candidate at development. Research branch only; do not change contest production, ledger, or submitted claims. Research evidence is not a recommendation to buy/sell securities. Aim to be a transparent, affordable trend intelligence product, not to claim superiority before comparing representative tasks.
 
 ## Why change the current method?
 
@@ -54,9 +54,11 @@ Reproduce: `npm test`, `node research-lab/evaluate.mjs`. Collection can be repli
 |---|---|---|
 | 2 (completed, rejected) | Pre-register candidate vs mean6, ingest complete 2026 first-submission months not yet inspected; capture partial publication/index lag. Study renewal/count smoothing plus simple shrinkage or robust median. | >=5% reduced macro scaled MAE on fresh months; report paired interval and subgroup guard. Too-small sample => no promotion. |
 | 3 (development rejected) | Prospective distribution lab: negative binomial or empirical residual distribution, known zero vs missing, Brier for defined rise event; quantile/CRPS for counts. | Compare same task vs frozen probabilistic baseline; Brier/CRPS reduction >=5%, 80/95% interval coverage and width reported. Must collect truly future months. |
-| 4 | Source panel: independent organization attribution and event-level dedup, structured evidence (grant, deployment, procurement, regulatory, research), versioned claim verification + counterevidence. | >=5% relative reduction in duplicate/error rate on a labeled blind sample; source precision and known-coverage recall guard. |
+| 4 (pilot passed, research-only) | Source panel: independent organization attribution and event-level dedup, structured evidence (grant, deployment, procurement, regulatory, research), versioned claim verification + counterevidence. | >=5% relative reduction in duplicate/error rate on a labeled blind sample; source precision and known-coverage recall guard. |
 | 5 | Multimodal signals: publication counts normalized against category totals; public investment/filing/contract dataset with availability dates. Test lagged feature ablation. | >=5% prospective error reduction vs champion, no more than 10% subgroup degradation; no claimed return accuracy. |
 | 6 | Discovery ranking: define candidate universe, measure novelty + acceleration + breadth + persistence, include dormant topics and negative controls. | Prospective precision@k, recall, lead-time; >=5% relative gain against momentum baseline without sacrificing coverage. |
 | 7 | Decision workflow: accessible evidence cards, uncertainty & risk, topic watchlist alerts, report exports, transparent cost tracking. | >=5% improvement on predeclared task success/time/cost across comparable tasks, no accessibility or reliability regression. |
+
+Cycle 4: [source panel report](CYCLE-4.md), 39 labelable records, 143 pairs, 19→13 pair errors (31.58% reduction), recall 9.52%→38.10%, zero observed false merges on 122 distinct pairs. This panel is spent; no live promotion or verified source independence. Next fresh independently labelled source panel tests attribution and event arguments vs accepted title/time candidate.
 
 Before claiming best in market, conduct realistic same-task comparisons with available competitor features, use-user interviews, and measured time/cost/coverage; do not present their vendor marketing as independent findings. Pricing is a later hypothesis after actual marginal costs and buyer demand.
