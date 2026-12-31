@@ -1,0 +1,40 @@
+{
+  "archiveSHA256": "1f5f08691f0ce576cb0b5cfdbcb8c55e0ec14dda8f3e07933da72c500338845a",
+  "counts": {
+    "rows": 422937,
+    "target_rows": 3045
+  },
+  "groups": {
+    "b/2014-08-01": {
+      "eligible": 1848,
+      "possible": {
+        "easy-negative": 71080,
+        "hard-negative": 4899,
+        "positive": 3821
+      },
+      "sampled": {
+        "easy-negative": 100,
+        "hard-negative": 100,
+        "positive": 100
+      },
+      "selected": 400
+    },
+    "t/2014-08-01": {
+      "eligible": 1197,
+      "possible": {
+        "easy-negative": 69945,
+        "hard-negative": 1610,
+        "positive": 8245
+      },
+      "sampled": {
+        "easy-negative": 100,
+        "hard-negative": 100,
+        "positive": 100
+      },
+      "selected": 400
+    }
+  },
+  "inputSHA256": "3e84638dcc5971070969e0ef5637ae9c654aa7d94706c9250d1c3f60b2eeb8ed",
+  "labelSHA256": "698da97d65a6c15787d2fbf0f62112e1b842b3f9c3b2fc72ff021abac21fe82d",
+  "pairs": 600
+}
