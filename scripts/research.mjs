@@ -14,17 +14,19 @@ const limit=Math.min(5,Math.max(1,Math.floor(Number(process.env.RUN_THEME_LIMIT)
 const selected=(select?themes.filter(x=>x.id===select):themes).slice(0,limit);
 if(!selected.length){console.error("Unknown theme.");process.exit(1);}
 
-const items=[],retrievals=[];let failures=0;
+const items=[],retrievals=[];let failures=0,recovered=0,rateLimited=0;
 console.log(deep?"Context.dev search + optional Firecrawl Local verification retrieval":"Context.dev fast discovery (no Firecrawl scraping)");
 async function collect(theme){
   try{
-    const result=await discoverTheme(theme,{key,deepScrape:deep?scrapePublicSource:null});
+    const result=await discoverTheme(theme,{key,background:true,deepScrape:deep?scrapePublicSource:null});
     items.push(...result.items);retrievals.push(...result.retrievals);
+    recovered+=result.rateLimitRetries;
     console.log(theme.name+": "+result.items.length+" sources found");
-  }catch(e){failures++;console.error(theme.name+": "+e.message);}
+  }catch(e){failures++;if(e.status===429)rateLimited++;console.error(theme.name+": "+e.message);}
 }
 // Bound the number of simultaneous requests; don't fan out into unbounded credits.
 for(let i=0;i<selected.length;i+=2)await Promise.all(selected.slice(i,i+2).map(collect));
+console.log(`Context.dev rate limit summary: ${recovered} recovered themes; ${rateLimited} deferred themes; ${failures} total failures.`);
 const clean=uniqueEvidence(items);
 await writeFile("research-output.json",JSON.stringify(clean,null,2));
 const convexUrl=process.env.VITE_CONVEX_URL,token=process.env.INGEST_TOKEN;

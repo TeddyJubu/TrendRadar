@@ -30,3 +30,38 @@ test("Context missing key and rate limits return actionable errors",async()=>{
  await assert.rejects(()=>discoverTheme(theme,{key:""}),/CONTEXT_DEV_API_KEY/);
  await assert.rejects(()=>discoverTheme(theme,{key:"mocked",now,fetchImpl:async()=>({ok:false,status:429})}),/429.*rate limited/);
 });
+
+function limited(delay,shouldRetry){
+  return new Response("",{status:429,headers:{...(delay==null?{}:{"Retry-After":delay}),...(shouldRetry==null?{}:{"X-Should-Retry":shouldRetry})}});
+}
+function retryHarness(responses,background=true){
+ let calls=0;const sleeps=[];
+ const run=()=>discoverTheme(theme,{key:"mocked",now,background,clock:()=>now,random:()=>0,sleep:async ms=>{sleeps.push(ms);},fetchImpl:async()=>{const r=responses[calls++];assert.ok(r,"unexpected repeated request");return r;}});
+ return {run,sleeps,calls:()=>calls};
+}
+test("background rate limit recovers exactly once after Retry-After plus jitter",async()=>{
+ const h=retryHarness([limited("1"),new Response(JSON.stringify({results}),{status:200})]);
+ const result=await h.run();assert.equal(result.items.length,2);assert.equal(result.rateLimitRetries,1);assert.deepEqual(h.sleeps,[1100]);assert.equal(h.calls(),2);
+});
+test("interactive rate limit fails immediately with an explicit retry time",async()=>{
+ const h=retryHarness([limited("2")],false);
+ await assert.rejects(h.run,e=>e.status===429&&e.retryAt===new Date(now+2000).toISOString());
+ assert.equal(h.calls(),1);assert.deepEqual(h.sleeps,[]);
+});
+test("HTTP-date Retry-After is honored",async()=>{
+ const h=retryHarness([limited(new Date(now+2000).toUTCString()),new Response(JSON.stringify({results}),{status:200})]);
+ await h.run();assert.deepEqual(h.sleeps,[2100]);assert.equal(h.calls(),2);
+});
+test("background does not retry long, missing, invalid or explicitly non-retryable limits",async()=>{
+ for(const response of [limited("60"),limited(null),limited("not a delay"),limited("1","false")]){
+  const h=retryHarness([response]);await assert.rejects(h.run,/429.*rate limited/);assert.equal(h.calls(),1);assert.deepEqual(h.sleeps,[]);
+ }
+});
+test("a second 429 stops the job without a retry storm",async()=>{
+ const h=retryHarness([limited("1"),limited("2")]);await assert.rejects(h.run,e=>e.status===429&&e.retryAt===new Date(now+2000).toISOString());
+ assert.equal(h.calls(),2);assert.deepEqual(h.sleeps,[1100]);
+});
+test("unrelated HTTP failure is never retried",async()=>{
+ const h=retryHarness([new Response("",{status:401})]);await assert.rejects(h.run,/401.*not authorized/);
+ assert.equal(h.calls(),1);assert.deepEqual(h.sleeps,[]);
+});
