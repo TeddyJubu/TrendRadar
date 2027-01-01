@@ -1,6 +1,6 @@
 # TrendRadar scientific R&D roadmap
 
-Status: cycles 1–4b evaluated, 2026-12-31. Cycle 4b rejected on external story-cluster proxy (0% gain, low recall/precision, one-day coverage). Cycle 4 accepted a separate research-only event matcher on a small source panel; forecast champion unchanged. Cycle 2 fresh cohort rejected mean12; mean6 remains research champion. Cycle 3 rejected the probabilistic candidate at development. Research branch only; do not change contest production, ledger, or submitted claims. Research evidence is not a recommendation to buy/sell securities. Aim to be a transparent, affordable trend intelligence product, not to claim superiority before comparing representative tasks.
+Status: cycles 1–5a evaluated, 2027-01-01. Cycle 5a rejected at development; human-annotated CDEC-WN test split reserved. Cycle 4b rejected on external story-cluster proxy (0% gain, low recall/precision, one-day coverage). Cycle 4 accepted a separate research-only event matcher on a small source panel; forecast champion unchanged. Cycle 2 fresh cohort rejected mean12; mean6 remains research champion. Cycle 3 rejected the probabilistic candidate at development. Research branch only; do not change contest production, ledger, or submitted claims. Research evidence is not a recommendation to buy/sell securities. Aim to be a transparent, affordable trend intelligence product, not to claim superiority before comparing representative tasks.
 
 ## Why change the current method?
 
@@ -64,3 +64,5 @@ Cycle 4: [source panel report](CYCLE-4.md), 39 labelable records, 143 pairs, 19�
 Before claiming best in market, conduct realistic same-task comparisons with available competitor features, use-user interviews, and measured time/cost/coverage; do not present their vendor marketing as independent findings. Pricing is a later hypothesis after actual marginal costs and buyer demand.
 
 Cycle 4b: [external story-cluster stress test](CYCLE-4B.md), 600 pairs, 199→199 errors, 1% recall, 2/3 precision, only one of seven planned days present. Reject; new independent multi-day semantic/argument evaluation required, no reuse as untouched.
+
+Cycle 5a: [compact semantic event-mention transfer](CYCLE-5A.md), 900 independently labeled development pairs across 78 dates/29 subtopics. Best descriptive 289→286 errors (1.04%), precision 66.67%→58.75%, false merges 11→33. No threshold passed; no holdout run, no champion promotion. Next use a mention-conditioned pair classifier allowing both rejection and rescue; keep held-out test untouched.
