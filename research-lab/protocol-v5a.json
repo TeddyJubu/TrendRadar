@@ -1,0 +1,24 @@
+{
+  "cycle": "5a",
+  "created": "2027-01-01",
+  "status": "preregistered before corpus download",
+  "hypothesis": "A compact semantic mention representation with conservative shared-anchor, temporal and numeric guards improves cross-document event-mention identity error over the actual Cycle 4 matcher adapted to sentence inputs.",
+  "scope": "External human-annotated event mentions in disaster news, not article-title deduplication, business/technology, exact event independence or financial forecasts. Quasi-coreference may be positive as in authors’ released binary evaluation. No production promotion.",
+  "sources": {
+    "paper": "https://aclanthology.org/2021.conll-1.39/",
+    "dataset": "https://github.com/adithya7/cdec-wikinews/releases/download/v1.0/cdec-wn-dataset.tar.gz",
+    "datasetLicense": "CC BY 4.0 as stated in repository; original Wikinews article credit retained; publish hashes/aggregate only",
+    "baselineSource": "https://github.com/adithya7/cdec-wikinews/tree/main/baselines",
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "onnx": "onnx/model_quint8_avx2.onnx",
+    "modelLicense": "Apache-2.0"
+  },
+  "split": "Author-provided train and test subtopics, no overlap. On train select only one threshold from [0.70,0.75,0.80,0.85,0.90,0.95], never access test labels for tuning. Use public dates from metadata only. Preflight missing/invalid dates is coverage failure; no guessing date from headline. If absent, report and stop until a versioned date-metadata procedure is defined before heldout content. The source data can be locally downloaded, only the train label subset may be used before selection; test rows or label counts not displayed before selection.",
+  "selection": "Only cross-document mention pairs within an author subtopic, all valid date pairs <=7 days. Use authors’ dense binary definition (listed coref pairs positive, other cross-document mention pairs negative). Deterministic SHA256 ordering of stable IDs, seed CDEC-WN-CYCLE5A-20270101, sample up to 300 positives, 300 hard negatives (same underlying sentence pair has a positive mention pair), 300 other negatives per split; no replacement, no threshold selection on test. Record pool sizes and date coverage; fail if holdout <200 positives, <200 negatives, <5 distinct dates or <3 distinct subtopics. No dates in decision features beyond 7-day rule.",
+  "baseline": "Use imported actual candidate() from event-dedup-v4.mjs with unmarked mention sentence as title, synthetic unique URL per document (cross-doc only), publication day, and shared subtopic theme. Do not use gold mention links. Report this is a transfer adapter not the original article-title task.",
+  "candidate": "Encode each marked sentence with event trigger repeated as 'event: TRIGGER. SENTENCE' via pinned local MiniLM ONNX, attention-mask mean pooling then L2-normalize. Keep exact baseline positives; for other pairs require <=7 days, same subtopic, >=1 shared informative token from actual Cycle4 tokens, no conflicting nonempty numeric token sets, no disjoint nonempty capitalized noninitial alphabetic word sets (proxy anchors, not gold actors), and cosine >= selected threshold. No external API inference or training.",
+  "devGate": "For each threshold, precision >=0.90, false positives <= baseline false positives, no recall loss, relative pair error reduction >=0.05, no subgroup error increase; select lowest error among passing, tie highest threshold. If none passes, reject at dev and do not score test. Report descriptive failed dev candidates.",
+  "testGate": "Single run of selected threshold vs fixed champion. Require >=5% relative pair error reduction, precision >=0.90, false positives <= baseline, no recall loss, no subtopic error increase; coverage gates above. Report per-stratum, per-subtopic, counts, abstentions/failures, leave-one-subtopic-out sensitivity, model bytes and CPU embedding/pair latencies. No live release or claimed event-origin or return accuracy.",
+  "cost": "CPU only, no paid model/API usage; no raw dataset text or weights committed; source archive and input/label SHA256 recorded. No data from spent Dec source panel or UCI Aug 1 panel."
+}
